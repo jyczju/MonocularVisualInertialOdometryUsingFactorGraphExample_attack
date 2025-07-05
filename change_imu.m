@@ -9,7 +9,7 @@ ts = 1/fs;
 T = 3; % 攻击信号周期
 t = 0:ts:T;
 fb = 5; % 攻击频率Hz
-c = 1; % 起始幅值
+c = 0.2; % 起始幅值
 k = c/T; % 下降斜率
 target_length = 25000; % 目标替换数组长度
 
@@ -57,7 +57,7 @@ plot(accelReadings(1:target_length, 2:3))
 title("attack acc signal")
 
 
-save('./BlackbirdVIOData/att_data_2.mat')
+save('./BlackbirdVIOData/att_data_c02.mat')
 
 
 function attack_signal = signal_fill(att_unit,target_length)

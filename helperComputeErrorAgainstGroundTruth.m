@@ -25,8 +25,12 @@ gLocations = gl(allFrameIds(vId(kfInd)),1:3);
 scale = median(vecnorm(gLocations,2,2))/median(vecnorm(locations,2,2));
 
 rmse = sqrt(mean(sum((locations - gLocations).^2,2)));
+mae = mean(vecnorm(locations - gLocations, 2, 2));
+% mae = mean(abs(locations - gLocations));
+% mae = mean(abs(locations(:) - gLocations(:)));
 scaleError = abs(scale-1)*100;
 
 disp(["Absolute RMSE for key frame trajectory (m): ",num2str(rmse)])
+disp(["Mean Absolute Error (MAE) for key frame trajectory (m): ",num2str(mae)])
 disp(["Percentage of median scale error: ",num2str(scaleError)])
 end
